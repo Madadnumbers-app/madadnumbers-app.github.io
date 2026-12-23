@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madad Numbers India</title>
+<meta name="claude:search" content="A Hinglish list of Indian emergency and helpline numbers. A person searches by need and taps a number to call. 112 is shown first in a large red button.">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#17171a;--mute:#585862;--line:#d9d9e0;--red:#c21f26;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#131316;--ink:#f3f3f5;--mute:#b4b4be;--line:#36363f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131316;--ink:#f3f3f5;--mute:#b4b4be;--line:#36363f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1{font-size:1.4rem;margin:.25rem 0 1rem}
+.sos{display:block;background:var(--red);color:#fff;text-align:center;text-decoration:none;border-radius:14px;padding:1.25rem}
+.sos b{display:block;font-size:4rem;line-height:1}
+input{width:100%;margin:1rem 0;padding:.8rem;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:8px}
+ul{list-style:none;padding:0;margin:0}
+li a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+li strong{font-size:1.5rem;color:var(--ink);border-bottom:3px solid var(--red)}
+p{color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Madad Numbers India</h1>
+<a class="sos" href="tel:112"><b>112</b>Koi bhi emergency: police, fire, ambulance</a>
+<input id="q" type="search" placeholder="Search: ambulance, mahila, fraud" aria-label="Number search karo">
+<ul id="list"></ul>
+<p id="none" hidden>Koi number nahi mila. Emergency ho to 112 par call karo.</p>
+<p>Numbers December 2026 mein web se check kiye gaye. Kuch services state ke hisaab se alag ho sakti hain. Ye sarkari app nahi hai.</p>
+</main>
+<script>
+const rows=[
+["100","Police"],["101","Fire brigade, aag"],["102","Ambulance"],["108","Ambulance, medical emergency (kai states)"],
+["181","Mahila helpline (women)"],["1098","Child helpline (bachche)"],["14567","Senior citizen (buzurg) Elderline"],
+["14416","Tele-MANAS: mann ki pareshani, mental health"],["1930","Cyber fraud, online thagi"],
+["1033","National highway accident"],["1906","LPG gas leak"],["139","Railway madad"],["1915","Consumer complaint"]];
+const q=document.getElementById("q"),list=document.getElementById("list");
+function show(){
+const t=q.value.trim().toLowerCase();
+const found=rows.filter(r=>r.join(" ").toLowerCase().includes(t));
+list.replaceChildren(...found.map(([n,name])=>{
+const li=document.createElement("li"),a=document.createElement("a"),s=document.createElement("span"),b=document.createElement("strong");
+a.href="tel:"+n;s.textContent=name;b.textContent=n;a.append(s,b);li.append(a);return li}));
+document.getElementById("none").hidden=found.length>0}
+q.oninput=show;show();
+</script>
+</body>
+</html>
